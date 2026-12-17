@@ -1,21 +1,26 @@
-<div align="center">
-
 # KeyVeil
 
-**Fail-closed policy decisions for AI-agent payment intents.**
-
-[![CI](https://github.com/LASZLO-Quantification/KeyVeil/actions/workflows/ci.yml/badge.svg)](https://github.com/LASZLO-Quantification/KeyVeil/actions/workflows/ci.yml)
+[![CI](https://github.com/Szigor-Research/KeyVeil/actions/workflows/ci.yml/badge.svg)](https://github.com/Szigor-Research/KeyVeil/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10--3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-2ea44f)](./LICENSE)
 
-`REFERENCE IMPLEMENTATION` | `SYNTHETIC INTENTS` | `NO SIGNER` | `NO FUNDS`
+KeyVeil checks whether an AI agent may spend money. It evaluates a request
+against the session permissions, approval rules and remaining budget, then
+returns a receipt. It never signs or sends a payment.
 
-</div>
+## Try three amounts
 
-KeyVeil is a small Python reference for placing explicit policy and budget
-boundaries between an AI agent's payment intent and an execution adapter. It
-does not hold keys, sign transactions, broadcast payments, or connect to a
-broker or blockchain.
+Run the [Python example](#library-example) with each amount below in a fresh
+session. The approval threshold is $3 and the limit per request is $5.
+
+| Request | Decision | Budget effect |
+| --- | --- | --- |
+| $2 | `approved` | Reserve $2. Repeating the same request in the same store reserves nothing extra. |
+| $3 | `pending_human` | Wait for a verified approval. |
+| $6 | `blocked` | Reject the request before reserving funds. |
+
+The reference store lives in one process. A receipt hash lets you check
+its contents for changes. It is neither a signature nor proof of payment.
 
 ## Decision loop
 
@@ -110,11 +115,12 @@ intent = PaymentIntent(
     intent_tag="api_quota",
 )
 
+store = InMemoryBudgetStore()
 receipt = evaluate_payment(
     scope,
     policy,
     intent,
-    budget_store=InMemoryBudgetStore(),
+    budget_store=store,
     now_epoch=now,
 )
 print(receipt.status, receipt.verify_hash())
@@ -147,7 +153,7 @@ HMAC approval authority demonstrate contracts; production deployments should
 replace them with durable, transactional stores and an independently secured
 approval service.
 
-A public reference from [Szigor Research](https://github.com/LASZLO-Quantification).
+A public reference from [Fire in Stone](https://github.com/Szigor-Research).
 
 ## License
 

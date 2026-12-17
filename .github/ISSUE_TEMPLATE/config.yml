@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/LASZLO-Quantification/KeyVeil/security/advisories/new
+    url: https://github.com/Szigor-Research/KeyVeil/security/advisories/new
     about: Report security issues privately.
   - name: Architecture and security model
-    url: https://github.com/LASZLO-Quantification/KeyVeil/tree/main/docs
+    url: https://github.com/Szigor-Research/KeyVeil/tree/main/docs
     about: Review the reference boundaries before opening an issue.

@@ -39,10 +39,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/LASZLO-Quantification/KeyVeil"
-Documentation = "https://github.com/LASZLO-Quantification/KeyVeil/tree/main/docs"
-Issues = "https://github.com/LASZLO-Quantification/KeyVeil/issues"
-Source = "https://github.com/LASZLO-Quantification/KeyVeil"
+Homepage = "https://github.com/Szigor-Research/KeyVeil"
+Documentation = "https://github.com/Szigor-Research/KeyVeil/tree/main/docs"
+Issues = "https://github.com/Szigor-Research/KeyVeil/issues"
+Source = "https://github.com/Szigor-Research/KeyVeil"
 
 [project.scripts]
 keyveil = "agent_wallet.cli:main"
